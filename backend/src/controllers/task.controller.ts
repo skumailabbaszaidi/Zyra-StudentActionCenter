@@ -1,24 +1,22 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction } from 'express';
+import httpStatus from 'http-status';
 import { TaskService } from '../services/task.service';
+import ApiError from '../utils/ApiError';
 
 export class TaskController {
-  static async updateTaskStatus(req: Request, res: Response) {
+  static async updateTaskStatus(req: Request, res: Response, next: NextFunction) {
     try {
       const taskId = req.params.taskId as string;
       const { status } = req.body;
-      
+
       if (!status) {
-        return res.status(400).json({ message: 'Status is required' });
+        throw new ApiError(httpStatus.BAD_REQUEST, 'Status is required');
       }
 
       const updatedTask = await TaskService.updateTaskStatus(taskId, status);
-      res.status(200).json(updatedTask);
+      res.status(httpStatus.OK).json(updatedTask);
     } catch (error) {
-      if (error instanceof Error) {
-        res.status(404).json({ message: error.message });
-      } else {
-        res.status(500).json({ message: 'Internal Server Error' });
-      }
+      next(error);
     }
   }
 }

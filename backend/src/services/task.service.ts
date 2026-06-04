@@ -1,4 +1,6 @@
+import httpStatus from 'http-status';
 import { Task } from '../models/task.model';
+import ApiError from '../utils/ApiError';
 
 export class TaskService {
   static async updateTaskStatus(taskId: string, status: string) {
@@ -8,7 +10,7 @@ export class TaskService {
       { new: true }
     );
     if (!task) {
-      throw new Error('Task not found');
+      throw new ApiError(httpStatus.NOT_FOUND, 'Task not found');
     }
     return task;
   }

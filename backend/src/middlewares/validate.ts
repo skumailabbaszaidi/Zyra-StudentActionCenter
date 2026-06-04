@@ -1,8 +1,10 @@
 import Joi from 'joi';
 import { Request, Response, NextFunction } from 'express';
+import httpStatus from 'http-status';
 import pick from '../utils/pick';
+import ApiError from '../utils/ApiError';
 
-const validate = (schema: object) => (req: Request, res: Response, next: NextFunction) => {
+const validate = (schema: object) => (req: Request, _res: Response, next: NextFunction) => {
   const validSchema = pick(schema, ['params', 'query', 'body']);
   const object = pick(req, Object.keys(validSchema));
   const { value, error } = Joi.compile(validSchema)
@@ -11,7 +13,7 @@ const validate = (schema: object) => (req: Request, res: Response, next: NextFun
 
   if (error) {
     const errorMessage = error.details.map((details) => details.message).join(', ');
-    return res.status(400).json({ message: errorMessage });
+    return next(new ApiError(httpStatus.BAD_REQUEST, errorMessage));
   }
   Object.assign(req, value);
   return next();

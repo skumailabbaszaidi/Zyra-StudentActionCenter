@@ -19,12 +19,6 @@ export interface PaginateOptions {
 }
 
 const paginate = (schema: Schema) => {
-  /**
-   * Query for documents with pagination
-   * @param {Object} [filter] - Mongo filter
-   * @param {Object} [options] - Query options
-   * @returns {Promise<QueryResult>}
-   */
   schema.statics.paginate = async function (filter: Record<string, any>, options: PaginateOptions): Promise<QueryResult | Document[]> {
     let sort = '';
     if (options.sortBy) {

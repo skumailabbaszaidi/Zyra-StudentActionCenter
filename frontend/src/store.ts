@@ -13,6 +13,7 @@ interface StoreState {
   fetchActionCenter: (id: string) => Promise<void>;
   updateTaskStatus: (taskId: string, status: TaskStatus) => Promise<void>;
   clearCurrentStudent: () => void;
+  clearError: () => void;
 }
 
 export const useStore = create<StoreState>((set, get) => ({
@@ -34,9 +35,9 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   fetchActionCenter: async (id: string) => {
-    set({ isLoading: true, error: null });
+    set({ isLoading: true, error: null, currentActionCenter: null });
     try {
-      const { data } = await api.get<ActionCenterData>(`/students/${id}`);
+      const { data } = await api.get<ActionCenterData>(`/students/${id}/action-center`);
       set({ currentActionCenter: data, isLoading: false });
     } catch {
       set({ error: 'Failed to load student data', isLoading: false });
@@ -60,4 +61,5 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   clearCurrentStudent: () => set({ currentActionCenter: null }),
+  clearError: () => set({ error: null }),
 }));

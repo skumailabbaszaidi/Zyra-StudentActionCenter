@@ -26,7 +26,6 @@ const StudentSchema: Schema = new Schema({
   enrollmentStatus: { type: String, required: true },
 }, { timestamps: true, _id: false });
 
-// Apply plugins
 StudentSchema.plugin(toJSON);
 StudentSchema.plugin(paginate);
 

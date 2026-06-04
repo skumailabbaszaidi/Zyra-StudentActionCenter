@@ -1,12 +1,6 @@
 /* eslint-disable no-param-reassign */
 import { Schema } from 'mongoose';
 
-/**
- * A mongoose schema plugin which applies the following in the toJSON transform call:
- *  - removes __v, createdAt, updatedAt, and any path that has private: true
- *  - replaces _id with id
- */
-
 const deleteAtPath = (obj: any, path: string[], index: number) => {
   if (index === path.length - 1) {
     delete obj[path[index]];
@@ -37,8 +31,6 @@ const toJSON = (schema: Schema) => {
         delete ret._id;
       }
       delete ret.__v;
-      // delete ret.createdAt;
-      // delete ret.updatedAt;
       if (transform) {
         return transform(doc, ret, options);
       }

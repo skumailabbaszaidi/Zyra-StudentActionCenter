@@ -28,7 +28,6 @@ const TaskSchema: Schema = new Schema({
   dueDate: { type: Date, required: true },
 }, { timestamps: true, _id: false });
 
-// Apply plugins
 TaskSchema.plugin(toJSON);
 TaskSchema.plugin(paginate);
 

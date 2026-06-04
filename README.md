@@ -1,47 +1,93 @@
-# Counselor Student Action Center - Full Stack
+# Counselor Action Center
 
-This is a comprehensive full-stack solution for the Counselor Student Action Center, built with Node.js, Express, TypeScript, MongoDB, and React (Vite).
+Full-stack counselor dashboard. Lets a counselor view students, see each student's tasks and messages at a glance, track urgency, and update task statuses inline.
 
-## API Documentation (3 Core Endpoints)
-
-### Base URL: `/api/v1`
-
-#### 1. Get All Students
--   **Endpoint**: `GET /students`
--   **Description**: Returns a paginated list of all students for the directory selection.
--   **Query Parameters**: `page`, `limit`, `sortBy` (e.g., `name:asc`).
-
-#### 2. Get Student by ID (Aggregate Dashboard)
--   **Endpoint**: `GET /students/:id`
--   **Description**: Retrieves the full dataset for a student's Action Center.
--   **Response Includes**:
-    -   `student`: Profile details.
-    -   `tasks`: List of all tasks for the student.
-    -   `messages`: List of all communications.
-    -   `unreadMessagesCount`: Exact count of unread messages.
-
-#### 3. Update Task Status
--   **Endpoint**: `PATCH /tasks/:taskId/status`
--   **Body**: `{ "status": "completed" }`
--   **Valid Statuses**: `todo`, `in_progress`, `completed`.
+Built with React + TypeScript (frontend) and Node.js + Express + MongoDB (backend).
 
 ---
 
-## Technical Stack
--   **Backend**: Node.js, Express, TypeScript, Mongoose.
-    -   **Plugins**: `paginate` (for standard pagination), `toJSON` (schema cleanup).
-    -   **Validation**: Request validation using Joi.
--   **Frontend**: React, TypeScript, Vite.
-    -   **Design**: Vanilla CSS with Glassmorphism and premium gradients.
-    -   **Icons**: Lucide-React.
+## Prerequisites
 
-## Setup Instructions
+- Node.js >= 18
+- MongoDB running locally (or a remote URI)
 
-### Backend
-1. `cd backend && yarn install`
-2. `yarn seed` (to populate mock data)
-3. `yarn dev`
+---
 
-### Frontend
-1. `cd frontend && yarn install`
-2. `yarn dev`
+## Backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `backend/`:
+
+```
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/counselor_action_center
+```
+
+Seed the database with sample students, tasks, and messages:
+
+```bash
+npm run seed
+```
+
+Start the dev server:
+
+```bash
+npm run dev
+# running on http://localhost:5000
+```
+
+---
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside `frontend/`:
+
+```
+VITE_API_BASE_URL=http://localhost:5000/api/v1
+```
+
+Start the dev server:
+
+```bash
+npm run dev
+# running on http://localhost:5173
+```
+
+---
+
+## Running Tests
+
+**Backend** (requires MongoDB to be running):
+
+```bash
+cd backend
+npm test
+```
+
+**Frontend:**
+
+```bash
+cd frontend
+npm test
+```
+
+---
+
+## API
+
+See [backend/API.md](./backend/API.md) for the full endpoint reference.
+
+## Architecture
+
+See [backend/ARCHITECTURE.md](./backend/ARCHITECTURE.md) for backend design decisions and tradeoffs.
+
+For frontend architecture and component breakdown, see [frontend/README.md](./frontend/README.md).

@@ -26,7 +26,6 @@ const MessageSchema: Schema = new Schema({
   receivedAt: { type: Date, required: true },
 }, { timestamps: true, _id: false });
 
-// Apply plugins
 MessageSchema.plugin(toJSON);
 MessageSchema.plugin(paginate);
 
